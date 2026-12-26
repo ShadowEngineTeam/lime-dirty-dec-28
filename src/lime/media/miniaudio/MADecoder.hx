@@ -18,7 +18,7 @@ abstract MADecoder(MADataSource) from MADataSource to MADataSource
 		final bytes:Bytes = Bytes.fromFile(pFilePath);
 		return bytes != null ? init_memory(bytes, pConfig) : null;
 		#end
-		return NativeCFFI.lime_ma_decoder_init_file(pFilePath, pConfig != null ? pConfig.toDynamicObject() : null);
+		return NativeCFFI.lime_ma_decoder_init_file(pFilePath, pConfig);
 		#else
 		return null;
 		#end
@@ -27,7 +27,7 @@ abstract MADecoder(MADataSource) from MADataSource to MADataSource
 	public static function init_memory(pData:Bytes, pConfig:MADecoderConfig):MADecoder
 	{
 		#if (lime_cffi && lime_miniaudio && !macro)
-		return NativeCFFI.lime_ma_decoder_init_memory(pData, pConfig != null ? pConfig.toDynamicObject() : null);
+		return NativeCFFI.lime_ma_decoder_init_memory(pData, pConfig);
 		#else
 		return null;
 		#end

@@ -1897,6 +1897,7 @@ namespace lime
 		config.listenerCount = val_int(val_field(pConfig, val_id("listenerCount")));
 		config.channels = val_int(val_field(pConfig, val_id("channels")));
 		config.sampleRate = val_int(val_field(pConfig, val_id("sampleRate")));
+		config.deviceConfig.playback.channelMixMode = (ma_channel_mix_mode)val_int(val_field(pConfig, val_id("channelMixMode")));
 
 		// 0 keeps the defaults set above
 		const int periods = val_int(val_field(pConfig, val_id("periods")));

@@ -109,10 +109,27 @@ ivec2 floatBitsToInt(vec2  _x) { return asint(_x); }
 ivec3 floatBitsToInt(vec3  _x) { return asint(_x); }
 ivec4 floatBitsToInt(vec4  _x) { return asint(_x); }
 
+#		if BGFX_SHADER_LANGUAGE_HLSL
+// Wine's d3dcompiler has no reversebits
+#			define BITFIELD_REVERSE(_type) \
+	_type bitfieldReverse(_type _x) \
+	{ \
+		_x = ( (_x >> 1) & 0x55555555) | ( (_x & 0x55555555) << 1); \
+		_x = ( (_x >> 2) & 0x33333333) | ( (_x & 0x33333333) << 2); \
+		_x = ( (_x >> 4) & 0x0f0f0f0f) | ( (_x & 0x0f0f0f0f) << 4); \
+		_x = ( (_x >> 8) & 0x00ff00ff) | ( (_x & 0x00ff00ff) << 8); \
+		return (_x >> 16) | (_x << 16); \
+	}
+BITFIELD_REVERSE(uint)
+BITFIELD_REVERSE(uint2)
+BITFIELD_REVERSE(uint3)
+BITFIELD_REVERSE(uint4)
+#		else
 uint  bitfieldReverse(uint  _x) { return reversebits(_x); }
 uint2 bitfieldReverse(uint2 _x) { return reversebits(_x); }
 uint3 bitfieldReverse(uint3 _x) { return reversebits(_x); }
 uint4 bitfieldReverse(uint4 _x) { return reversebits(_x); }
+#		endif // BGFX_SHADER_LANGUAGE_HLSL
 
 #		if !BGFX_SHADER_LANGUAGE_SPIRV
 uint packHalf2x16(vec2 _x)

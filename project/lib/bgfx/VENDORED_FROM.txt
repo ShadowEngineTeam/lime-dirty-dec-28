@@ -92,3 +92,5 @@ Local changes on top of that commit (keep them when re-vendoring):
 
 No longer a local change: ShaderGL::create patching the shader source in heap memory. ed522cb has the same fix
 upstream (b0dfc53a6, with bx::allocPtr), so the local version was dropped when re-vendoring.
+- src/bgfx_shader.sh: bitfieldReverse is written with shifts for HLSL. Wine's d3dcompiler has no reversebits, and the
+  header is part of every shader, so none compiled on Direct3D there.

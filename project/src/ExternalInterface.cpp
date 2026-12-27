@@ -305,6 +305,11 @@ namespace lime
 		ClipboardEvent::eventObject = new AutoGCRoot(eventObject);
 	}
 
+	value lime_clipboard_get_mime_types()
+	{
+		return Clipboard::GetMimeTypes();
+	}
+
 	value lime_clipboard_get_text()
 	{
 		return Clipboard::GetText();
@@ -315,9 +320,24 @@ namespace lime
 		return Clipboard::HasText();
 	}
 
-	void lime_clipboard_set_text(value text)
+	bool lime_clipboard_set_text(value text)
 	{
-		Clipboard::SetText(val_string(text));
+		return Clipboard::SetText(text);
+	}
+
+	bool lime_clipboard_get_data(value mime_type, value bytes)
+	{
+		return Clipboard::GetData(mime_type, bytes);
+	}
+
+	bool lime_clipboard_has_data(value mime_type)
+	{
+		return Clipboard::HasData(mime_type);
+	}
+
+	bool lime_clipboard_set_data(value mime_types, value callback)
+	{
+		return Clipboard::SetData(mime_types, callback);
 	}
 
 	double lime_data_pointer_offset(double pointer, int offset)
@@ -1891,9 +1911,13 @@ namespace lime
 	DEFINE_PRIME1v(lime_file_close);
 	DEFINE_PRIME1(lime_cffi_get_native_pointer);
 	DEFINE_PRIME2v(lime_clipboard_event_manager_register);
+	DEFINE_PRIME0(lime_clipboard_get_mime_types);
 	DEFINE_PRIME0(lime_clipboard_get_text);
 	DEFINE_PRIME0(lime_clipboard_has_text);
-	DEFINE_PRIME1v(lime_clipboard_set_text);
+	DEFINE_PRIME1(lime_clipboard_set_text);
+	DEFINE_PRIME2(lime_clipboard_get_data);
+	DEFINE_PRIME1(lime_clipboard_has_data);
+	DEFINE_PRIME2(lime_clipboard_set_data);
 	DEFINE_PRIME2(lime_data_pointer_offset);
 	DEFINE_PRIME2(lime_deflate_compress);
 	DEFINE_PRIME2(lime_deflate_decompress);

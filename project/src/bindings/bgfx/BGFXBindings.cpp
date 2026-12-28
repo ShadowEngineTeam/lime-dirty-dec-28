@@ -2879,7 +2879,7 @@ namespace lime
 
 	static bgfx::TextureFormat::Enum defaultBackbufferFormat = bgfx::TextureFormat::BGRA8;
 
-	bool BGFXBindings::Init(SDL_Window *sdlWindow, int rendererType, bool software)
+	bool BGFXBindings::Init(SDL_Window *sdlWindow, int rendererType, bool software, int samples)
 	{
 		// Another window started it, this one draws through a swap chain of its own
 		if (__initialized)
@@ -2986,6 +2986,14 @@ namespace lime
 #if defined(IPHONE) || defined(HX_MACOS)
 		configureMetalLayer(false);
 #endif
+
+		// Antialiasing of the window's backbuffer
+		if (samples >= 8)
+			init.swapChain.flags |= BGFX_SWAP_CHAIN_MSAA_X8;
+		else if (samples >= 4)
+			init.swapChain.flags |= BGFX_SWAP_CHAIN_MSAA_X4;
+		else if (samples >= 2)
+			init.swapChain.flags |= BGFX_SWAP_CHAIN_MSAA_X2;
 
 		__swapChain = init.swapChain;
 

@@ -215,6 +215,10 @@ namespace lime
 		std::string failures;
 		bool fallbackLogged = false;
 
+		const int samples = (flags & WINDOW_FLAG_ANTIALIASING_8X) ? 8
+			: (flags & WINDOW_FLAG_ANTIALIASING_4X) ? 4
+			: (flags & WINDOW_FLAG_ANTIALIASING_2X) ? 2 : 0;
+
 		for (const RendererChoice &choice : choices)
 		{
 			if (choice.software && !fromTable && !fallbackLogged)
@@ -227,7 +231,7 @@ namespace lime
 
 			if (sdlWindow)
 			{
-				if (BGFXBindings::Init(sdlWindow, choice.rendererType, choice.software))
+				if (BGFXBindings::Init(sdlWindow, choice.rendererType, choice.software, samples))
 				{
 					bgfxRenderer = true;
 

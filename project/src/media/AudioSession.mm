@@ -12,7 +12,7 @@ void Lime_IOSAudioSessionInitialize(void)
 
     [session setCategory:AVAudioSessionCategoryPlayback
                     mode:AVAudioSessionModeDefault
-                 options:AVAudioSessionCategoryOptionAllowBluetoothA2DP
+                 options:AVAudioSessionCategoryOptionAllowBluetoothA2DP | AVAudioSessionCategoryOptionMixWithOthers
                    error:&error];
     if (error) { NSLog(@"Lime iOS session: setCategory failed: %@", error); error = nil; }
 

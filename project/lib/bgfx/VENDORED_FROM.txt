@@ -94,3 +94,6 @@ No longer a local change: ShaderGL::create patching the shader source in heap me
 upstream (b0dfc53a6, with bx::allocPtr), so the local version was dropped when re-vendoring.
 - src/bgfx_shader.sh: bitfieldReverse is written with shifts for HLSL. Wine's d3dcompiler has no reversebits, and the
   header is part of every shader, so none compiled on Direct3D there.
+- include/bgfx/bgfx.h, src/bgfx.cpp, src/bgfx_p.h, src/renderer_*, src/video_*.cpp, src/video_*.h:
+  bgfx::getVideoDecoderStatus reports whether a texture's video decoder was created and how many access
+  units it decoded, failed to decode and presented.

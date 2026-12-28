@@ -61,3 +61,10 @@ Local changes on top of that commit (keep them when re-vendoring):
   USB/Bluetooth LED-only reports follow SDL's PS4/PS5 drivers, including Bluetooth
   CRC32, serialized/coalesced output, disconnect cleanup and PS5 LED reset.
   The initialization script is wrapped in a function expression to protect JavaScript commas from the C preprocessor.
+- include/build_config/SDL_build_config_ios.h: iOS (not tvOS or visionOS) builds the UIKit file dialog
+  (SDL_DIALOG_UIKIT) instead of the dummy one.
+- src/video/emscripten/SDL_emscriptenvideo.c: SuspendScreenSaver holds a screen wake lock while the page
+  is visible.
+- src/video/emscripten/SDL_emscriptenevents.c: dropped files are read in order, before the drop-complete
+  event. Unsafe file names are skipped, dropped files win over dropped text, and /tmp/filedrop is removed
+  safely on cleanup.

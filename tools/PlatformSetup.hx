@@ -314,12 +314,6 @@ class PlatformSetup
 			return;
 		}
 
-		if (!FileSystem.exists(aliasPath))
-		{
-			Log.warn("Run `haxelib run lime rebuild alias` in order to rebuild the alias script.");
-			return;
-		}
-
 		var haxePathEnv = Sys.getEnv("HAXEPATH");
 		var haxePath = haxePathEnv;
 
@@ -334,6 +328,9 @@ class PlatformSetup
 			}
 
 			var copyFailure = false;
+
+			// Outside the try, so a failed build is reported
+			buildAlias();
 
 			try
 			{
@@ -390,6 +387,8 @@ class PlatformSetup
 				if (Sys.command("sudo -n true >/dev/null 2>&1") == 0)
 				{
 					var aliasDestination = "/usr/local/bin/";
+
+					buildAlias();
 
 					try
 					{
@@ -590,6 +589,11 @@ class PlatformSetup
 
 		Log.println("");
 		Log.println("Setup complete.");
+	}
+
+	private static function buildAlias():Void
+	{
+		System.runCommand("", "haxelib", ["run", "lime", "rebuild", "alias"]);
 	}
 
 	private static function getAliasExecutable():String

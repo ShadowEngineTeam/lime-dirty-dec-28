@@ -26,3 +26,5 @@ node_modules
 !templates/**/node_modules
 .vscode/
 .gradle/
+# Built by `lime setup`
+templates/bin/alias/

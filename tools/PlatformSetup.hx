@@ -170,11 +170,11 @@ class PlatformSetup
 					}
 
 				case "windows":
-					if (targetFlags.exists("mingw"))
+					if (targetFlags.exists("mingw") || System.hostPlatform != WINDOWS)
 					{
 						setupMinGW();
 					}
-					else if (System.hostPlatform == WINDOWS)
+					else
 					{
 						setupWindows();
 					}

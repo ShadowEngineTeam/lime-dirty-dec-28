@@ -243,6 +243,12 @@ class CommandLineTools
 							target = cast targetName.toLowerCase();
 					}
 
+					// Windows is only reachable through MinGW from another host
+					if (target == Platform.WINDOWS && System.hostPlatform != Platform.WINDOWS)
+					{
+						targetFlags.set("mingw", "");
+					}
+
 					if (target == cast "tools")
 					{
 						if (hxmlPath != null && FileSystem.exists(hxmlPath))
@@ -1348,6 +1354,12 @@ class CommandLineTools
 
 			default:
 				target = cast targetName.toLowerCase();
+		}
+
+		// Windows is only reachable through MinGW from another host
+		if (target == Platform.WINDOWS && System.hostPlatform != Platform.WINDOWS)
+		{
+			targetFlags.set("mingw", "");
 		}
 
 		HXProject._command = command;
